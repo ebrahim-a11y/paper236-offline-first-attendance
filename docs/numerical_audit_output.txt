@@ -1,0 +1,161 @@
+== Event totals ==
+software 6 scenarios x300: 1800   claimed: 1800
+Android 8 runs x300: 2400   claimed: 2400
+Table XV deliberate 300+300+300: 900   claimed: 900
+Table XV fault 111+124+1: 236   claimed: 236
+900+236: 1136   claimed: 1136
+software Table XI correct sum 300*5+294: 1794   claimed: 1794 implied
+software SSR overall 1794/1800 %: 99.66666666666667   claimed: 
+scenario F SSR 294/300 %: 98.0   claimed: 98.0
+6 undeliverable /300 %: 2.0   claimed: 2%
+retry recovery 107/113 %: 94.69026548672566   claimed: 94.69
+retry excl undeliverable 107/107 %: 100.0   claimed: 100
+113 needing retry /300 %: 37.666666666666664   claimed: 
+ NOTE: 113-6=107 assumes all 6 undeliverable are inside the 113 'required retry' set; text implies but does not tabulate overlap.
+ Expected under indep 40% failure on first attempt: 0.4*300=120 events needing >=1 retry; observed 113 plausible, cannot verify seed/process.
+ If 6 permanently undeliverable are separate from 40% transient process, denominator definition ambiguous.
+
+== Offline availability Table X ==
+300/300 %: 100.0   claimed: 100.00 CI 98.74-100
+ Wilson95 300/300: (98.7357, 100.0)   claimed: 100.00 CI 98.74-100
+287/300 %: 95.66666666666667   claimed: 95.67 CI 92.73-97.45
+ Wilson95 287/300: (92.7283, 97.4504)   claimed: 95.67 CI 92.73-97.45
+13 failures/300 % (5% injected -> expected 15): 4.333333333333333   claimed: injected 5%
+ 287 successes =13 failures, not 15; consistent with Bernoulli(0.05) draw, not exact 5% quota. Wording '5% injected storage faults' must mean probability.
+
+== LFW Table IX ==
+FAR 10/3000 %: 0.3333333333333333   claimed: 0.33
+FRR 28/3000 %: 0.9333333333333333   claimed: 0.93
+pooled accuracy (6000-38)/6000 %: 99.36666666666666   claimed: 99.37 mean-fold
+mean-fold implied errors/fold 600*(1-.9937): 3.7799999999999834   claimed: 
+HTER (FAR+FRR)/2 %: 0.6333333333333333   claimed: not stated; EER 0.67 claimed
+precision genuine TP=2972 FP=10: 0.9966465459423206   claimed: 
+recall genuine 2972/3000: 0.9906666666666667   claimed: 
+F1 genuine: 0.9936476094951522   claimed: 
+specificity 2990/3000: 0.9966666666666667   claimed: 
+t95 halfwidth 2.262*0.41/sqrt10: 0.2932759547593358   claimed: CI 99.07-99.66 (halfwidth ~0.29-0.30)
+t CI from rounded mean/SD: (99.07672404524067, 99.66327595475934)   claimed: 
+Wilson pooled 5962/6000: (99.132, 99.538)   claimed: not claimed; narrower/different estimand
+ EER 0.67 pooled / 0.73+-0.39 per fold: CANNOT verify from FP/FN at held-out thresholds; needs all 6000 scores. Plausible: between FAR .33 and FRR .93, near HTER .633.
+ Threshold 0.330+-0.007 range .318-.335, score means/SDs: cannot verify without scores.
+ Fold-mean 99.37 vs pooled 99.3667: identical here only because equal fold sizes 600; rounding 99.37 OK.
+
+== NUAA Table XIII ==
+live acc 3076/3362 %: 91.49315883402737   claimed: 91.49
+BPCER 286/3362 %: 8.506841165972636   claimed: 8.51
+attack acc 4979/5761 %: 86.42596771393855   claimed: 86.43
+APCER 782/5761 %: 13.574032286061447   claimed: 13.57
+overall (3076+4979)/9123 %: 88.29332456428806   claimed: 88.29 (abstract 88.3)
+Wilson overall 8055/9123: (87.6174, 88.937)   claimed: 87.62-88.94
+ACER (APCER+BPCER)/2 exact: 11.040436726017042   claimed: 11.04
+ACER from rounded (13.57+8.51)/2: 11.04   claimed: 11.04
+HTER if live=positive FAR=APCER? FRR=BPCER -> same: 11.040436726017042   claimed: 
+precision live-positive: 0.7973043027475376   claimed: 
+recall live-positive: 0.9149315883402737   claimed: 
+F1 live: 0.8520775623268699   claimed: 
+precision attack-positive: 0.945679012345679   claimed: 
+recall attack-positive (=ADR): 0.8642596771393856   claimed: 
+F1 attack: 0.9031380373662253   claimed: 
+balanced acc (91.49+86.43)/2 exact: 88.95956327398295   claimed: =100-ACER
+train+test 3491+9123: 12614   claimed: 12614 Table II
+live total implied? test live 3362; Table II live 5105 => train live: 1743   claimed: 
+spoof train implied 7509-5761; train sum: (1748, 3491)   claimed: 1748; 3491
+ EER 11.54%: CANNOT verify from one operating point; needs SVM scores/threshold sweep. Note EER>ACER(11.04) is possible if operating point not at crossing? At crossing FAR=FRR=EER, HTER=EER; minimum HTER <=11.04, so EER 11.54 > min HTER is possible only because FAR/FRR curves... check: HTER(t) minimized near crossing; EER approx min HTER, should be <=~11.04+discreteness. 11.54 is 0.50pp above operating HTER - FLAG: inconsistent/suspicious unless EER defined on different scores/subset/interpolation.
+ Also no precision/recall/F1 reported for NUAA in text despite Table VII defining them; values above are derivable.
+
+== Tables II-VI published/derived ==
+CelebA-Spoof 202599+422938: 625537   claimed: 625537
+NUAA 5105+7509: 12614   claimed: 12614
+Table III DeepFace 6000*(1-97.35%): 159.00000000000048   claimed: 159.0
+Table III SphereFace 6000*(1-99.42%): 34.80000000000017   claimed: 34.8
+Table III FaceNet 6000*(1-99.63%): 22.20000000000022   claimed: 22.2
+Table III CosFace 6000*(1-99.73%): 16.199999999999548   claimed: 16.2
+Table III ArcFace 6000*(1-99.83%): 10.200000000000209   claimed: 10.2
+Table III MobileFaceNet 6000*(1-99.55%): 27.000000000000355   claimed: 27.0
+MobileFaceNet vs ArcFace error ratio 0.45/0.17: 2.6470588235294117   claimed: orig text 2.6x
+size ratio 250/4: 62.5   claimed: 62.5x orig
+Table IV MobileNetV2 60/0.3: 200.0   claimed: 200.0
+Table IV MobileFaceNet 60/0.27: 222.2222222222222   claimed: 222.2
+Table IV FaceNet 60/0.43: 139.53488372093022   claimed: 139.5
+Table V AuxSup ACER (1.6+1.6)/2: 1.6   claimed: 1.6
+Table V DeepPixBiS ACER (0.8+0.0)/2: 0.4   claimed: 0.4
+Table V CDCN ACER (0.4+1.7)/2: 1.05   claimed: 1.0
+Table V CDCN++ ACER (0.4+0.0)/2: 0.2   claimed: 0.2
+ Table V MobileNetV2 rows: acc 92.02/76.05 with HTER 0.41/0.13 and EER-as-|FAR-FRR| 0.69/0.27: arithmetically implausible together if same threshold/dataset:
+  acc=92.02 HTER=0.41 |FAR-FRR|=0.69 => FAR,FRR = 0.755,0.065 (or swapped); implied error ~0.41% balanced, cannot coexist with 7.98% overall error unless different split/threshold/subset. FLAG source values.
+  acc=76.05 HTER=0.13 |FAR-FRR|=0.27 => FAR,FRR = 0.265,-0.005 (or swapped); implied error ~0.13% balanced, cannot coexist with 23.95% overall error unless different split/threshold/subset. FLAG source values.
+Table VI APCERs: [18, 30, 15, 13, 20, 30]   claimed: 
+mean APCER: 21.0   claimed: 21.0
+max APCER: 30   claimed: 30
+ACER (30+4)/2: 17.0   claimed: 17.0
+Table VI mean time all 7: 0.5157142857142857   claimed: 0.516
+mean time attacks only 6: 0.5083333333333333   claimed: 
+throughput 60/0.516: 116.34349030470915   claimed: orig ~116/min
+
+== UUID / backoff / rule of three ==
+pcoll approx n^2/2^123: 9.4039548065783e-26   claimed: 9.4e-26
+pcoll n(n-1)/(2*2^122): 9.403945402623493e-26   claimed: 
+pcoll exact-ish 1-exp(-n(n-1)/(2*2^122)): 0.0   claimed: 
+ Manuscript Eq2: p~1-exp(-n^2/(2*2^122)) ~ n^2/2^123; numeric 9.4e-26 CORRECT (1e12/1.06e37).
+2^123: 10633823966279326983230456482242756608   claimed: 
+backoff delays t0=1 cap60 k=0..7: [1, 2, 4, 8, 16, 32, 60, 60]   claimed: 
+sum: 183   claimed: 183
+ Ambiguity: 8 attempts = 7 retries after first failure, but text says 'first eight retry delays' sum183. If attempt1 immediate +7 retries delays 1,2,4,8,16,32,60 sum=123. Fig2 'after 8 attempts' vs Eq4 indexing must be defined.
+rule-of-three 3/300 %: 1.0   claimed: 
+ exact 95% upper 1-0.05^(1/300) %: 0.993608194445772   claimed: 
+ Wilson upper 0/300 %: 1.2642971224546034   claimed: 
+rule-of-three 3/600 %: 0.5   claimed: 
+ exact 95% upper 1-0.05^(1/600) %: 0.4980443380361299   claimed: 
+ Wilson upper 0/600 %: 0.636170101370071   claimed: 
+rule-of-three 3/2400 %: 0.125   claimed: 
+ exact 95% upper 1-0.05^(1/2400) %: 0.12474430758731003   claimed: 
+ Wilson upper 0/2400 %: 0.1598049990609079   claimed: 
+rule-of-three 3/1800 %: 0.16666666666666666   claimed: 
+ exact 95% upper 1-0.05^(1/1800) %: 0.16629115354259705   claimed: 
+ Wilson upper 0/1800 %: 0.2129598918967953   claimed: 
+ Claimed: 300->~1% exact0.99 OK; 600->0.5 OK; orig 2400->0.125 OK approx (exact 0.1248).
+
+== Latency Table XIV / throughput ==
+sum det+emb+match+lbp ms (excl write/sync/camera): 17.279   claimed: 
+throughput faces/min at that sum: 3472.4231726373055   claimed: 
+det+emb+match: 15.035   claimed: 
+faces/min: 3990.6883937479215   claimed: 
+sync clean per-event throughput/min 60000/10.164: 5903.18772136954   claimed: 
+sync fault 60000/20.235: 2965.159377316531   claimed: 
+sync fault/clean ratio: 1.9908500590318772   claimed: 
+ Means/SD/min/max cannot verify without raw timings; max>>mean (det 18.132 vs mean3.795 SD0.739 =19.4 SD; emb 58.317 vs 11.156 SD2.225=21.2 SD) => heavy outliers/warmup, median/IQR needed. LBP 9.020 vs 2.244/0.281=24 SD.
+det max z: 19.400541271989177   claimed: 
+emb max z: 21.195955056179773   claimed: 
+match max z: 4.2105263157894735   claimed: 
+lbp max z: 24.113879003558715   claimed: 
+syncC max z: 7.626373626373627   claimed: 
+syncF max z: 15.963204592901882   claimed: 
+VIII-M det 4.30 vs TableXIV 3.795 diff %: 13.30698287220026   claimed: 
+VIII-M emb 12.58 vs 11.156 diff %: 12.764431695948364   claimed: 
+ 561-image subset provenance unexplained; matching 200 trials/10 templates not scalable claim; sync latency is ASGI in-process, NOT network/biometric latency - must not sum into Ttotal Eq20 without write/camera/liveness-classifier (SVM predict time missing, only LBP extraction).
+
+== Android Table XV timing ==
+C 42.1s/300 ms/event, events/min: (140.3, 427.6)   claimed: 
+B 52.7s/300 ms/event, events/min: (175.7, 341.6)   claimed: 
+D 52.7s/300 ms/event, events/min: (175.7, 341.6)   claimed: 
+E 109.5s/300 ms/event, events/min: (365.0, 164.4)   claimed: 
+F 514.5s/300 ms/event, events/min: (1715.0, 35.0)   claimed: 
+ACK 277.3s/300 ms/event, events/min: (924.3, 64.9)   claimed: 
+KILL+ACK 393.6s/300 ms/event, events/min: (1312.0, 45.7)   claimed: 
+KILL 53.8s/300 ms/event, events/min: (179.3, 334.6)   claimed: 
+F/C ratio: 12.220902612826603   claimed: text compares 514.5 vs 42.1
+recording 2.5-3.8s/300 ms/event: (8.333333333333334, 12.666666666666666)   claimed: 8.4-12.8 (2.5/300=8.33 rounds 8.3 not 8.4; implies unrounded 2.52s)
+ACK retransmitted events 78/300 %: 26.0   claimed: 
+111 retransmissions/78 events: 1.4230769230769231   claimed: 
+ Expected ack-loss: if each delivery ack lost p=.3 independently and retry until ack, expected extra deliveries per event = p/(1-p)=0.4286 => ~128.6 extra for 300, events with >=1 extra ~90. Observed 111/78 plausible. KILL+ACK 124 similar. Cannot verify without per-attempt logs; F 40% pre-storage rejection produces 0 post-storage redeliveries by construction, retry count unknown.
+ Deliberate attribution: 900 at end of run D attributed 300 each to C,B,D in table - footnote says so, but row-wise reading implies each run had own duplicate test. Also total stored 2400 unique across runs requires server reset / distinct UUIDs per run - not stated; if same server DB cumulative, 'stored 300/run' is per-run count.
+timestamp server-device range sec: (4.4, 518.6)   claimed: 518.6 ~ F sync 514.5+recording, plausible
+software server-arrival deviation mean/max ms: (12.86, 72.42)   claimed: cannot verify, no raw
+
+== Other derivable ==
+EMP0000-EMP0039 count: 40   claimed: 300/40=7.5 cycles/run, sequence check wraps
+Fig2 5 events deliveries 5 rows x2: 10   claimed: 10 deliveries, 5 suppressed
+normalisation (0-127.5)/128,(255-127.5)/128: (-0.99609375, 0.99609375)   claimed: 
+cosine thr 0.330 -> Euclidean sqrt(2-2t): 1.1575836902790224   claimed: 
+SFace published 99.40 vs measured 99.37 diff pp: 0.030000000000001137   claimed: 
+DONE

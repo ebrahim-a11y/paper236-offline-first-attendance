@@ -1,0 +1,16 @@
+SFace face recognition model
+============================
+
+File: face_recognition_sface_2021dec.onnx
+Source: OpenCV model zoo (opencv/opencv_zoo),
+        models/face_recognition_sface/
+        https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+Licence: Apache License 2.0. The upstream SFace directory states that all
+        files in that directory are licensed under the Apache 2.0 License.
+        Full licence text: https://www.apache.org/licenses/LICENSE-2.0
+Attribution: SFace model by Yaoyao Zhong et al. (SFace: Sigmoid-Constrained
+        Hypersphere Loss for Robust Face Recognition, IEEE TIP 2021),
+        distributed via the OpenCV model zoo. Redistributed unmodified in
+        this APK under Apache-2.0 terms.
+SHA-256 and size of the bundled copy are recorded in
+android/ANDROID_BUILD_REPORT.md.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  LOCAL LAN TESTING ONLY.
+  Cleartext HTTP is permitted so a physical phone on the same Wi-Fi can reach
+  the FastAPI backend running on a PC (e.g. http://192.168.1.100:8000).
+  The backend URL is user-editable, so this cannot be scoped to one host.
+  For any real deployment, serve the backend over HTTPS and remove this
+  cleartext permission.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

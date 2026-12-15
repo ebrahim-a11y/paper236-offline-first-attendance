@@ -1,0 +1,26 @@
+trial,phase,person_label,employee_id_input,matched_id,score,liveness,result,queue_pending,synced,conflicts,phone_time_pst,notes
+1,enroll,P1,EMP-001,,,,success,0,0,0,15:55,128-d SFace embedding stored locally
+2,check_in,P1,,,,fail,liveness_failed_timeout,0,0,0,15:58,No attendance recorded
+3,check_in,P1,,,,fail,liveness_failed_timeout,0,0,0,16:01,Second attempt; no attendance recorded
+4,check_in,P1,,,,not_started,no_face_detected_yet,0,0,0,01:34,2026-12-15; app asked to face camera in good light and retry; no attendance recorded
+5,check_in,P1,,EMP-001,0.495,pass,success_queued,1,0,0,01:37,2026-12-15; CHECK_IN recorded for EMP-001; queued offline pending sync
+6,sync,P1,,EMP-001,,,success_synced,0,1,0,01:38,2026-12-15; queue empty after SYNC NOW
+7,check_out,P1,,EMP-001,,pass,success_synced,0,2,0,01:44,2026-12-15; server count 2 confirms CHECK_OUT; score not captured in screenshot
+8,check_out,P1,,,,not_started,no_face_detected_yet,1,1,0,01:44,2026-12-15; subsequent attempt status overwritten; queued CHECK_OUT was already pending
+9,offline_check_in,P1,,EMP-001,0.365,pass,success_queued_offline,1,2,0,01:51,2026-12-15; airplane mode on; CHECK_IN queued offline
+10,offline_sync,P1,,EMP-001,,,success_synced,0,3,0,01:52,2026-12-15; airplane mode off and SYNC NOW; server count 3
+11,screen_photo_attack,P1,,,,fail,liveness_failed_timeout,0,3,0,01:59,2026-12-15; still screen photo; no attendance recorded
+12,unknown_check_in,U1,,,0.253,pass,unknown_rejected,0,3,0,13:21,2026-12-15; best cosine 0.253 below threshold 0.363; no attendance recorded
+13,unknown_check_in,U1,,,0.272,pass,unknown_rejected,0,3,0,13:23,2026-12-15; best cosine 0.272 below threshold 0.363; no attendance recorded
+14,unknown_check_in,U1,,,0.198,pass,unknown_rejected,0,3,0,13:25,2026-12-15; best cosine 0.198 below threshold 0.363; no attendance recorded
+15,unknown_check_in,U1,,,,fail,liveness_failed_timeout,0,3,0,13:26,2026-12-15; recognition score not reached; no attendance recorded
+16,unknown_check_in,U1,,,,fail,liveness_failed_timeout,0,3,0,13:28,2026-12-15; recognition score not reached; no attendance recorded
+17,enroll_phone2,P2,EMP-002,,,,success,0,0,0,13:55,2026-12-15; vivo Y200 V2424 Android 16; 128-d SFace embedding stored locally
+18,two_phone_offline_check_in,P2,,EMP-002,0.636,pass,success_queued_offline,1,0,0,14:01,2026-12-15; phone2 vivo Y200 airplane mode on; event 14:01:26.026 preserved; server received 14:05:57.680 (delay 271654 ms); delivery_count 1
+19,two_phone_check_in,P1,,EMP-001,0.697,pass,success_queued,1,3,0,14:03,2026-12-15; phone1 Xiaomi airplane mode on but Wi-Fi remained on; event 14:03:10.634; server received 14:03:11.048 (delay 414 ms) so this was effectively online/auto-synced; delivery_count 1
+20,two_phone_sync,P2,,EMP-002,,,success,0,1,0,14:12,2026-12-15; phone2 pending 1 to 0 synced 0 to 1; server count 5; NOT simultaneous with phone1 (see row 19 delay)
+21,two_phone_sync,P1,,EMP-001,,,success,0,4,0,14:11,2026-12-15; phone1 pending 1 to 0 synced 3 to 4; server count 5; NOT simultaneous with phone2; checkout round must keep Wi-Fi OFF on both phones to test true offline queue + simultaneous sync
+22,two_phone_offline_check_out,P1,,EMP-001,0.597,pass,success_queued_offline,1,4,0,14:37,2026-12-15; phone1 airplane on wifi off
+23,two_phone_offline_check_out,P2,,EMP-002,0.663,pass,success_queued_offline,1,1,0,14:22,2026-12-15; phone2 airplane on wifi off
+24,two_phone_checkout_sync,P1,,EMP-001,,,success,0,5,0,14:41,2026-12-15; phone1 pending 1 to 0 synced 4 to 5
+25,two_phone_checkout_sync,P2,,EMP-002,,,success,0,2,0,14:42,2026-12-15; phone2 pending 1 to 0 synced 1 to 2

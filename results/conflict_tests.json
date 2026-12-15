@@ -1,0 +1,66 @@
+{
+  "cases": [
+    {
+      "case": "identical_retransmission",
+      "first_status": 201,
+      "second_status": 200,
+      "duplicate_flag": true,
+      "delivery_count_after": 2,
+      "original_preserved": true
+    },
+    {
+      "case": "changed_employee",
+      "first_status": 201,
+      "second_status": 409,
+      "duplicate_flag": false,
+      "delivery_count_after": 1,
+      "original_preserved": true
+    },
+    {
+      "case": "changed_timestamp",
+      "first_status": 201,
+      "second_status": 409,
+      "duplicate_flag": false,
+      "delivery_count_after": 1,
+      "original_preserved": true
+    },
+    {
+      "case": "changed_device",
+      "first_status": 201,
+      "second_status": 409,
+      "duplicate_flag": false,
+      "delivery_count_after": 1,
+      "original_preserved": true
+    },
+    {
+      "case": "changed_state",
+      "first_status": 201,
+      "second_status": 409,
+      "duplicate_flag": false,
+      "delivery_count_after": 1,
+      "original_preserved": true
+    },
+    {
+      "case": "concurrent_conflicting_8way",
+      "first_status": 201,
+      "second_status": 409,
+      "status_codes": [
+        201,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409
+      ],
+      "winners_201": 1,
+      "conflicts_409": 7,
+      "delivery_count_after": 1,
+      "original_preserved": true,
+      "audit_rows_total": 11
+    }
+  ],
+  "audit_rows_total": 11,
+  "policy": "first-write-wins; identical -> 200 duplicate; different -> 409 + audit row"
+}

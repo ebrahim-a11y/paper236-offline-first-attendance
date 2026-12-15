@@ -1,0 +1,232 @@
+{
+  "concurrent_clients": [
+    {
+      "config": "2_simulated_clients",
+      "simulated_clients": 2,
+      "events_per_client": 200,
+      "generated": 400,
+      "stored": 400,
+      "correct": 400,
+      "missing": 0,
+      "unexpected": 0,
+      "duplicates_in_db": 0,
+      "altered": 0,
+      "identity_mismatches": 0,
+      "timestamp_mismatches": 0,
+      "conflicts": 0,
+      "pending_after_offline_phase": 400,
+      "pending_after_sync": 0,
+      "duration_s": 5.053,
+      "retransmission_classification": {
+        "deliberate": 40,
+        "ack_loss_induced": 40,
+        "failed_before_storage_attempts": 800,
+        "fault_induced_total": 840
+      },
+      "retry_recoveries": 40,
+      "duplicate_acks": 80,
+      "note": "SIMULATED desktop clients, SYNTHETIC events; not physical Android devices"
+    },
+    {
+      "config": "3_simulated_clients",
+      "simulated_clients": 3,
+      "events_per_client": 200,
+      "generated": 600,
+      "stored": 600,
+      "correct": 600,
+      "missing": 0,
+      "unexpected": 0,
+      "duplicates_in_db": 0,
+      "altered": 0,
+      "identity_mismatches": 0,
+      "timestamp_mismatches": 0,
+      "conflicts": 0,
+      "pending_after_offline_phase": 600,
+      "pending_after_sync": 0,
+      "duration_s": 5.045,
+      "retransmission_classification": {
+        "deliberate": 60,
+        "ack_loss_induced": 60,
+        "failed_before_storage_attempts": 1200,
+        "fault_induced_total": 1260
+      },
+      "retry_recoveries": 60,
+      "duplicate_acks": 120,
+      "note": "SIMULATED desktop clients, SYNTHETIC events; not physical Android devices"
+    },
+    {
+      "config": "5_simulated_clients",
+      "simulated_clients": 5,
+      "events_per_client": 150,
+      "generated": 750,
+      "stored": 750,
+      "correct": 750,
+      "missing": 0,
+      "unexpected": 0,
+      "duplicates_in_db": 0,
+      "altered": 0,
+      "identity_mismatches": 0,
+      "timestamp_mismatches": 0,
+      "conflicts": 0,
+      "pending_after_offline_phase": 750,
+      "pending_after_sync": 0,
+      "duration_s": 3.972,
+      "retransmission_classification": {
+        "deliberate": 75,
+        "ack_loss_induced": 75,
+        "failed_before_storage_attempts": 1500,
+        "fault_induced_total": 1575
+      },
+      "retry_recoveries": 75,
+      "duplicate_acks": 150,
+      "note": "SIMULATED desktop clients, SYNTHETIC events; not physical Android devices"
+    },
+    {
+      "config": "10_simulated_clients",
+      "simulated_clients": 10,
+      "events_per_client": 100,
+      "generated": 1000,
+      "stored": 1000,
+      "correct": 1000,
+      "missing": 0,
+      "unexpected": 0,
+      "duplicates_in_db": 0,
+      "altered": 0,
+      "identity_mismatches": 0,
+      "timestamp_mismatches": 0,
+      "conflicts": 0,
+      "pending_after_offline_phase": 1000,
+      "pending_after_sync": 0,
+      "duration_s": 3.434,
+      "retransmission_classification": {
+        "deliberate": 100,
+        "ack_loss_induced": 100,
+        "failed_before_storage_attempts": 2000,
+        "fault_induced_total": 2100
+      },
+      "retry_recoveries": 100,
+      "duplicate_acks": 200,
+      "note": "SIMULATED desktop clients, SYNTHETIC events; not physical Android devices"
+    }
+  ],
+  "conflict_tests": {
+    "cases": [
+      {
+        "case": "identical_retransmission",
+        "first_status": 201,
+        "second_status": 200,
+        "duplicate_flag": true,
+        "delivery_count_after": 2,
+        "original_preserved": true
+      },
+      {
+        "case": "changed_employee",
+        "first_status": 201,
+        "second_status": 409,
+        "duplicate_flag": false,
+        "delivery_count_after": 1,
+        "original_preserved": true
+      },
+      {
+        "case": "changed_timestamp",
+        "first_status": 201,
+        "second_status": 409,
+        "duplicate_flag": false,
+        "delivery_count_after": 1,
+        "original_preserved": true
+      },
+      {
+        "case": "changed_device",
+        "first_status": 201,
+        "second_status": 409,
+        "duplicate_flag": false,
+        "delivery_count_after": 1,
+        "original_preserved": true
+      },
+      {
+        "case": "changed_state",
+        "first_status": 201,
+        "second_status": 409,
+        "duplicate_flag": false,
+        "delivery_count_after": 1,
+        "original_preserved": true
+      },
+      {
+        "case": "concurrent_conflicting_8way",
+        "first_status": 201,
+        "second_status": 409,
+        "status_codes": [
+          201,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409
+        ],
+        "winners_201": 1,
+        "conflicts_409": 7,
+        "delivery_count_after": 1,
+        "original_preserved": true,
+        "audit_rows_total": 11
+      }
+    ],
+    "audit_rows_total": 11,
+    "policy": "first-write-wins; identical -> 200 duplicate; different -> 409 + audit row"
+  },
+  "timestamp_tests": {
+    "exact_preservation": {
+      "events": 200,
+      "mismatches": 0,
+      "max_deviation_ms": 0
+    },
+    "server_arrival_separate": {
+      "example_event_timestamp_epoch_ms": 1767225696909,
+      "example_server_received_at_epoch_ms": 1796976258668,
+      "separate_columns": true
+    },
+    "out_of_order_delayed": {
+      "events": 50,
+      "mismatches": 0,
+      "delivery_order": "reversed, 1ms apart"
+    },
+    "string_ordering_pitfall": {
+      "input": [
+        "2026-12-11T09:00:00.5Z",
+        "2026-12-11T09:00:00.45Z",
+        "2026-12-11T09:00:00.450Z",
+        "2026-12-11T09:00:01Z"
+      ],
+      "lexicographic_order": [
+        "2026-12-11T09:00:00.450Z",
+        "2026-12-11T09:00:00.45Z",
+        "2026-12-11T09:00:00.5Z",
+        "2026-12-11T09:00:01Z"
+      ],
+      "chronological_order": [
+        "2026-12-11T09:00:00.45Z",
+        "2026-12-11T09:00:00.450Z",
+        "2026-12-11T09:00:00.5Z",
+        "2026-12-11T09:00:01Z"
+      ],
+      "lexicographic_is_chronological": false,
+      "note": "variable precision breaks lexicographic ordering (e.g. '.450Z' sorts before '.45Z' although they are the same instant); integer epoch-ms avoids this class of error"
+    },
+    "simulated_clock_skew": {
+      "SIM-DEVICE-SKEW-A": {
+        "simulated_skew_ms": 300000,
+        "events": 20,
+        "stored_equals_client_timestamp": true,
+        "note": "server preserves the (skewed) client timestamp exactly; skew itself is not corrected by design"
+      },
+      "SIM-DEVICE-SKEW-B": {
+        "simulated_skew_ms": -180000,
+        "events": 20,
+        "stored_equals_client_timestamp": true,
+        "note": "server preserves the (skewed) client timestamp exactly; skew itself is not corrected by design"
+      }
+    }
+  },
+  "total_duration_s": 30.83
+}

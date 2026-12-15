@@ -1,0 +1,9 @@
+Android JVM unit tests (CoreTest, 9 tests)
+Run via JUnitCore directly on Gradle-compiled classes: Gradle's testDebugUnitTest executor forks a worker that communicates over localhost TCP, which this sandbox blocks (other_tcp=Deny), so the Gradle test task itself cannot complete here. Same compiled test classes, same JUnit 4.13.2.
+
+JUnit version 4.13.2
+.........
+Time: 0.08
+
+OK (9 tests)
+

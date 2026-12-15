@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+
+# Local databases (backend + simulated clients)
+*.db
+*.db-wal
+*.db-shm
+
+# Desktop biometric models are downloaded, not redistributed
+# (biometric/download_models.py fetches them; .gitkeep stays).
+# NOTE: the Android SFace model in
+# android/app/src/main/assets/face_recognition_sface_2021dec.onnx
+# IS committed on purpose (needed to build, Apache-2.0, 38,696,353 bytes).
+biometric/models/*.onnx
+
+# Android / Gradle build outputs and machine-local files
+.gradle/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/app/.cxx/
+local.properties
+android/local.properties
+captures/
+*.apk
+*.aab
+*.iml
+.idea/
+# The Gradle wrapper jar must stay committed so ./gradlew works:
+!android/gradle/wrapper/gradle-wrapper.jar
+
+# Git bundle of this repository (packaging artifact, not source;
+# see PUBLISH.md). The bundle file sits in the repo root so the
+# distribution ZIP includes it, but it is not part of git history.
+paper236-repository.bundle
+
+# OS noise
+.DS_Store

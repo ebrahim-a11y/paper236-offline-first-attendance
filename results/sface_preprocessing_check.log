@@ -1,0 +1,10 @@
+SFace preprocessing verification (desktop, OpenCV 5.1.0 vs ONNX Runtime 1.32.0, same random 112x112 image, seed 42)
+Android path = RGB raw 0-255 NCHW. Result: embedding identical to OpenCV FaceRecognizerSF.feature (cosine 1.0).
+
+ORT input: data [1, 3, 112, 112]
+ORT output: fc1 [1, 128]
+embedding dim: 128 128
+cosine(OpenCV feature, Android-style ORT RGB raw 0-255): 0.9999999999986936
+max abs diff: 1.2516975402832031e-06
+cosine(OpenCV, ORT BGR raw) [wrong channel order]: 0.8781676916709428
+cosine(OpenCV, ORT RGB (x-127.5)/127.5) [wrong scale]: 0.15996137112327885

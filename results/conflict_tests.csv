@@ -1,0 +1,7 @@
+audit_rows_total,case,conflicts_409,delivery_count_after,duplicate_flag,first_status,original_preserved,second_status,status_codes,winners_201
+,identical_retransmission,,2,True,201,True,200,,
+,changed_employee,,1,False,201,True,409,,
+,changed_timestamp,,1,False,201,True,409,,
+,changed_device,,1,False,201,True,409,,
+,changed_state,,1,False,201,True,409,,
+11,concurrent_conflicting_8way,7,1,,201,True,409,"[201, 409, 409, 409, 409, 409, 409, 409]",1
